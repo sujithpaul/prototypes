@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assessment — ABC Capture</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0ede8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f1efe8;
+    --color-background-tertiary: #e8e5df;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  #block-antecedent,
+  #block-behavior,
+  #block-consequence {
+    border-radius: var(--border-radius-md);
+  }
+  @keyframes abc-section-hint-ring {
+    0% { box-shadow: 0 0 0 0 rgba(15, 110, 86, 0.4); }
+    55% { box-shadow: 0 0 0 10px rgba(15, 110, 86, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(15, 110, 86, 0); }
+  }
+  .abc-section-hint {
+    animation: abc-section-hint-ring 0.75s ease-out 2;
+    outline: 2px solid rgba(15, 110, 86, 0.5);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div id="ascreen" style="position: relative; width: 680px; height: 720px; overflow: hidden; background: var(--color-background-tertiary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); font-family: inherit;">
+
+  <!-- Header -->
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 56px; background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; padding: 0 20px; gap: 14px; z-index: 5;">
+    <div style="width: 34px; height: 34px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: #085041; flex-shrink: 0;">JD</div>
+    <div>
+      <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3;">Jordan Davis</div>
+      <div style="font-size: 11px; color: var(--color-text-secondary);">FBA · Session 4 · Today 10:15 AM</div>
+    </div>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+      <div style="width: 6px; height: 6px; border-radius: 50%; background: #1D9E75;"></div>
+      <span style="font-size: 12px; color: var(--color-text-secondary);">In progress</span>
+    </div>
+  </div>
+
+  <!-- Assessment body -->
+  <div style="position: absolute; top: 56px; left: 0; right: 0; bottom: 0; overflow-y: auto; padding: 16px; padding-bottom: 80px;">
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; margin-bottom: 10px;">
+      <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 14px;">Section 1 · Baseline Skills</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 75%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 85%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 60%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+      </div>
+    </div>
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; margin-bottom: 10px;">
+      <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 14px;">Section 2 · Social Communication</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 70%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 90%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+      </div>
+    </div>
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px;">
+      <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 14px;">Section 3 · Adaptive Behavior</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 80%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><div style="height: 10px; background: var(--color-background-secondary); border-radius: 3px; flex: 1; max-width: 65%;"></div><div style="width: 48px; height: 24px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); flex-shrink: 0;"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAB -->
+  <button id="fab-btn" style="position: absolute; bottom: 24px; right: 24px; width: 52px; height: 52px; border-radius: 50%; background: #0F6E56; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 30; color: white; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; font-family: inherit;">ABC</button>
+
+  <!-- ABC Card -->
+  <div id="abc-card" style="position: absolute; left: 388px; top: 280px; width: 268px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); display: none; z-index: 20; overflow: hidden;">
+
+    <!-- Drag handle -->
+    <div id="abc-handle" style="background: #0F6E56; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: grab; user-select: none;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; width: 12px;">
+          <div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div>
+          <div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div>
+        </div>
+        <span id="card-title" style="font-size: 12px; font-weight: 500; color: white; letter-spacing: 0.02em;">ABC Capture</span>
+      </div>
+      <button id="abc-close" style="background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 18px; line-height: 1; padding: 0; font-family: inherit;">×</button>
+    </div>
+
+    <!-- State: Idle -->
+    <div id="state-idle" style="padding: 14px 14px 16px;">
+      <button id="start-btn" style="width: 100%; padding: 10px 12px; background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: var(--border-radius-md); color: #085041; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; margin-bottom: 14px;">Start behavior</button>
+      <div id="logs-section" style="display: none;">
+        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px;">Logs</div>
+        <div id="logs-list" style="display: flex; flex-direction: column; gap: 5px;"></div>
+      </div>
+      <div id="no-logs-hint" style="font-size: 12px; color: var(--color-text-tertiary);">No episodes logged yet</div>
+    </div>
+
+    <!-- State: Active -->
+    <div id="state-active" style="display: none; padding: 14px 14px 16px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: #D85A30; flex-shrink: 0;"></div>
+        <span id="timer-display" style="font-size: 24px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.02em; line-height: 1;">0:00</span>
+        <button id="end-btn" style="margin-left: auto; padding: 5px 10px; background: #FAECE7; border: 0.5px solid #F0997B; border-radius: var(--border-radius-md); color: #712B13; font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit;">End</button>
+      </div>
+      <div id="block-antecedent" style="margin-bottom: 12px;">
+        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">A · Antecedent</div>
+        <div id="a-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+      </div>
+      <div id="block-behavior">
+        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">B · Behavior</div>
+        <div id="b-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+      </div>
+    </div>
+
+    <!-- State: Consequence -->
+    <div id="state-consequence" style="display: none; padding: 14px 14px 16px;">
+      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 12px;">Episode ended · <span id="duration-label" style="font-weight: 500; color: var(--color-text-primary);"></span></div>
+      <div id="block-consequence" style="margin-bottom: 14px;">
+        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">C · Consequence</div>
+        <div id="c-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+      </div>
+      <button id="log-btn" style="width: 100%; padding: 10px 12px; background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: var(--border-radius-md); color: #085041; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;">Log episode</button>
+    </div>
+
+    <!-- State: Logged flash -->
+    <div id="state-logged" style="display: none; padding: 20px 14px; text-align: center;">
+      <div style="font-size: 20px; margin-bottom: 6px; color: #1D9E75;">✓</div>
+      <div style="font-size: 13px; font-weight: 500; color: #085041;">Logged</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const antecedents = ['Demand', 'Transition', 'Denied access', 'Waiting', 'Sensory'];
+const behaviors   = ['Hitting', 'Kicking', 'Screaming', 'SIB', 'Elopement'];
+const consequences= ['Attention given', 'Task removed', 'Ignored', 'Redirected'];
+
+let isOpen = false, dragging = false;
+let startMouseX, startMouseY, startCardLeft, startCardTop;
+let timerInterval = null, seconds = 0;
+let selectedA = null, selectedB = new Set(), selectedC = null;
+const episodeLogs = [];
+
+const fab      = document.getElementById('fab-btn');
+const card     = document.getElementById('abc-card');
+const handle   = document.getElementById('abc-handle');
+const closeBtn = document.getElementById('abc-close');
+
+function chipStyle(sel) {
+  return sel
+    ? 'padding:5px 9px;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:20px;font-size:11px;color:#085041;cursor:pointer;font-family:inherit;'
+    : 'padding:5px 9px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;font-size:11px;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;';
+}
+
+function buildChips(containerId, items, mode) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.textContent = item;
+    btn.style.cssText = chipStyle(false);
+    btn.dataset.value = item;
+    btn.addEventListener('click', () => {
+      if (mode === 'A') {
+        selectedA = selectedA === item ? null : item;
+        document.querySelectorAll('#a-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedA));
+      } else if (mode === 'B') {
+        selectedB.has(item) ? selectedB.delete(item) : selectedB.add(item);
+        document.querySelectorAll('#b-chips button').forEach(b => b.style.cssText = chipStyle(selectedB.has(b.dataset.value)));
+      } else if (mode === 'C') {
+        selectedC = selectedC === item ? null : item;
+        document.querySelectorAll('#c-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedC));
+      }
+    });
+    el.appendChild(btn);
+  });
+}
+
+function fmt(s) { return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+function pulseIncompleteSection(blockId) {
+  const el = document.getElementById(blockId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  el.classList.remove('abc-section-hint');
+  void el.offsetWidth;
+  el.classList.add('abc-section-hint');
+  const done = () => el.classList.remove('abc-section-hint');
+  el.addEventListener('animationend', done, { once: true });
+  setTimeout(done, 1600);
+}
+
+function showState(id) {
+  ['state-idle','state-active','state-consequence','state-logged'].forEach(s => {
+    document.getElementById(s).style.display = s === id ? 'block' : 'none';
+  });
+}
+
+function updateFab() {
+  fab.textContent = episodeLogs.length > 0 ? episodeLogs.length.toString() : 'ABC';
+  fab.style.fontSize = episodeLogs.length > 0 ? '14px' : '11px';
+}
+
+function renderLogs() {
+  const section = document.getElementById('logs-section');
+  const hint    = document.getElementById('no-logs-hint');
+  const list    = document.getElementById('logs-list');
+  if (episodeLogs.length === 0) { section.style.display = 'none'; hint.style.display = 'block'; return; }
+  hint.style.display = 'none';
+  section.style.display = 'block';
+  list.innerHTML = '';
+  episodeLogs.forEach(log => {
+    const row = document.createElement('div');
+    row.style.cssText = 'font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;';
+    row.textContent = log;
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  selectedA = null; selectedB = new Set(); selectedC = null; seconds = 0;
+  buildChips('a-chips', antecedents, 'A');
+  buildChips('b-chips', behaviors, 'B');
+  document.getElementById('timer-display').textContent = '0:00';
+  document.getElementById('card-title').textContent = 'Recording...';
+  showState('state-active');
+  timerInterval = setInterval(() => { seconds++; document.getElementById('timer-display').textContent = fmt(seconds); }, 1000);
+});
+
+document.getElementById('end-btn').addEventListener('click', () => {
+  if (!selectedA) {
+    pulseIncompleteSection('block-antecedent');
+    return;
+  }
+  if (selectedB.size === 0) {
+    pulseIncompleteSection('block-behavior');
+    return;
+  }
+  clearInterval(timerInterval);
+  buildChips('c-chips', consequences, 'C');
+  document.getElementById('duration-label').textContent = fmt(seconds);
+  document.getElementById('card-title').textContent = 'Consequence?';
+  showState('state-consequence');
+});
+
+document.getElementById('log-btn').addEventListener('click', () => {
+  if (!selectedC) {
+    pulseIncompleteSection('block-consequence');
+    return;
+  }
+  const bList = [...selectedB].join(', ') || '—';
+  const line  = 'A: ' + (selectedA||'—') + '  B: ' + bList + '  C: ' + (selectedC||'—') + ' · ' + fmt(seconds);
+  episodeLogs.push(line);
+  document.getElementById('card-title').textContent = 'ABC Capture';
+  showState('state-logged');
+  updateFab();
+  setTimeout(() => { showState('state-idle'); renderLogs(); }, 1800);
+});
+
+fab.addEventListener('click', () => {
+  isOpen = !isOpen;
+  card.style.display = isOpen ? 'block' : 'none';
+  if (isOpen) { renderLogs(); fab.textContent = '×'; fab.style.fontSize = '20px'; fab.style.background = '#085041'; }
+  else { updateFab(); fab.style.background = '#0F6E56'; }
+});
+
+closeBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  isOpen = false;
+  card.style.display = 'none';
+  updateFab();
+  fab.style.background = '#0F6E56';
+});
+
+handle.addEventListener('mousedown', e => {
+  if (e.target === closeBtn) return;
+  dragging = true;
+  startMouseX = e.clientX; startMouseY = e.clientY;
+  startCardLeft = parseInt(card.style.left)||388;
+  startCardTop  = parseInt(card.style.top)||280;
+  handle.style.cursor = 'grabbing';
+  e.preventDefault();
+});
+
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  card.style.left = (startCardLeft + e.clientX - startMouseX) + 'px';
+  card.style.top  = (startCardTop  + e.clientY - startMouseY) + 'px';
+});
+
+document.addEventListener('mouseup', () => { dragging = false; handle.style.cursor = 'grab'; });
+</script>
+</body>
+</html>
