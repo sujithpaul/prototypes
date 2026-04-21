@@ -131,11 +131,12 @@
       </div>
       <div id="block-antecedent" style="margin-bottom: 12px;">
         <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">A · Antecedent</div>
-        <div id="a-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+        <div id="a-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
       </div>
       <div id="block-behavior">
         <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">B · Behavior</div>
-        <div id="b-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+        <div id="b-selected-rows" style="display: none; flex-direction: column; gap: 8px; width: 100%;"></div>
+        <div id="b-pool" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
       </div>
     </div>
 
@@ -144,7 +145,7 @@
       <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 12px;">Episode ended · <span id="duration-label" style="font-weight: 500; color: var(--color-text-primary);"></span></div>
       <div id="block-consequence" style="margin-bottom: 14px;">
         <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">C · Consequence</div>
-        <div id="c-chips" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+        <div id="c-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
       </div>
       <button id="log-btn" style="width: 100%; padding: 10px 12px; background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: var(--border-radius-md); color: #085041; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;">Log episode</button>
     </div>
@@ -166,7 +167,7 @@ const consequences= ['Attention given', 'Task removed', 'Ignored', 'Redirected']
 let isOpen = false, dragging = false;
 let startMouseX, startMouseY, startCardLeft, startCardTop;
 let timerInterval = null, seconds = 0;
-let selectedA = null, selectedB = new Set(), selectedC = null;
+let selectedA = null, selectedB = new Map(), selectedC = null;
 const episodeLogs = [];
 
 const fab      = document.getElementById('fab-btn');
@@ -176,8 +177,8 @@ const closeBtn = document.getElementById('abc-close');
 
 function chipStyle(sel) {
   return sel
-    ? 'padding:5px 9px;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:20px;font-size:11px;color:#085041;cursor:pointer;font-family:inherit;'
-    : 'padding:5px 9px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;font-size:11px;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;';
+    ? 'padding:7px 12px;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:999px;font-size:12px;line-height:1.25;color:#085041;cursor:pointer;font-family:inherit;'
+    : 'padding:7px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:999px;font-size:12px;line-height:1.25;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;';
 }
 
 function buildChips(containerId, items, mode) {
@@ -192,9 +193,6 @@ function buildChips(containerId, items, mode) {
       if (mode === 'A') {
         selectedA = selectedA === item ? null : item;
         document.querySelectorAll('#a-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedA));
-      } else if (mode === 'B') {
-        selectedB.has(item) ? selectedB.delete(item) : selectedB.add(item);
-        document.querySelectorAll('#b-chips button').forEach(b => b.style.cssText = chipStyle(selectedB.has(b.dataset.value)));
       } else if (mode === 'C') {
         selectedC = selectedC === item ? null : item;
         document.querySelectorAll('#c-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedC));
@@ -205,6 +203,54 @@ function buildChips(containerId, items, mode) {
 }
 
 function fmt(s) { return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+function renderBChips() {
+  const selectedEl = document.getElementById('b-selected-rows');
+  const poolEl = document.getElementById('b-pool');
+  selectedEl.innerHTML = '';
+  poolEl.innerHTML = '';
+
+  const pillBase = 'display:flex;align-items:stretch;width:100%;box-sizing:border-box;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:999px;overflow:hidden;min-height:38px;';
+  const stepperBase = 'min-width:40px;padding:0 10px;flex-shrink:0;background:transparent;border:none;font-size:18px;color:#085041;cursor:pointer;font-family:inherit;font-weight:500;line-height:1;display:flex;align-items:center;justify-content:center;';
+
+  behaviors.forEach(item => {
+    if (!selectedB.has(item)) return;
+    const count = selectedB.get(item);
+    const wrap = document.createElement('div');
+    wrap.style.cssText = pillBase;
+    const desel = document.createElement('button');
+    desel.textContent = item;
+    desel.style.cssText = 'flex:1;min-width:0;padding:0 10px 0 14px;background:transparent;border:none;font-size:12px;line-height:1.25;color:#085041;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:flex-start;text-align:left;';
+    desel.addEventListener('click', () => { selectedB.delete(item); renderBChips(); });
+    const minus = document.createElement('button');
+    minus.textContent = '−';
+    minus.style.cssText = stepperBase;
+    minus.addEventListener('click', () => { if (count > 1) { selectedB.set(item, count - 1); renderBChips(); } else { selectedB.delete(item); renderBChips(); } });
+    const countSpan = document.createElement('span');
+    countSpan.textContent = '×' + count;
+    countSpan.style.cssText = 'font-size:12px;font-weight:600;color:#085041;padding:0 10px;min-width:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;';
+    const plus = document.createElement('button');
+    plus.textContent = '+';
+    plus.style.cssText = stepperBase;
+    plus.addEventListener('click', () => { selectedB.set(item, count + 1); renderBChips(); });
+    wrap.appendChild(desel); wrap.appendChild(minus); wrap.appendChild(countSpan); wrap.appendChild(plus);
+    selectedEl.appendChild(wrap);
+  });
+
+  const hasSelected = selectedB.size > 0;
+  selectedEl.style.display = hasSelected ? 'flex' : 'none';
+  selectedEl.style.marginBottom = hasSelected ? '10px' : '0';
+
+  behaviors.forEach(item => {
+    if (selectedB.has(item)) return;
+    const btn = document.createElement('button');
+    btn.textContent = item;
+    btn.style.cssText = chipStyle(false);
+    btn.dataset.value = item;
+    btn.addEventListener('click', () => { selectedB.set(item, 1); renderBChips(); });
+    poolEl.appendChild(btn);
+  });
+}
 
 function pulseIncompleteSection(blockId) {
   const el = document.getElementById(blockId);
@@ -237,18 +283,28 @@ function renderLogs() {
   hint.style.display = 'none';
   section.style.display = 'block';
   list.innerHTML = '';
-  episodeLogs.forEach(log => {
-    const row = document.createElement('div');
-    row.style.cssText = 'font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;';
-    row.textContent = log;
-    list.appendChild(row);
+  episodeLogs.forEach((entry) => {
+    const block = document.createElement('div');
+    block.style.cssText = 'padding-bottom: 8px; margin-bottom: 8px; border-bottom: 0.5px solid var(--color-border-tertiary);';
+    const ac = document.createElement('div');
+    ac.style.cssText = 'font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px;';
+    ac.textContent = entry.ac;
+    const bLabel = document.createElement('div');
+    bLabel.style.cssText = 'font-size: 10px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;';
+    bLabel.textContent = 'B';
+    const bLines = document.createElement('div');
+    bLines.style.cssText = 'font-size: 11px; color: var(--color-text-secondary); line-height: 1.7; white-space: pre-line;';
+    bLines.textContent = entry.b;
+    block.appendChild(ac); block.appendChild(bLabel); block.appendChild(bLines);
+    list.appendChild(block);
   });
 }
 
 document.getElementById('start-btn').addEventListener('click', () => {
-  selectedA = null; selectedB = new Set(); selectedC = null; seconds = 0;
+  if (timerInterval) clearInterval(timerInterval);
+  selectedA = null; selectedB = new Map(); selectedC = null; seconds = 0;
   buildChips('a-chips', antecedents, 'A');
-  buildChips('b-chips', behaviors, 'B');
+  renderBChips();
   document.getElementById('timer-display').textContent = '0:00';
   document.getElementById('card-title').textContent = 'Recording...';
   showState('state-active');
@@ -265,6 +321,7 @@ document.getElementById('end-btn').addEventListener('click', () => {
     return;
   }
   clearInterval(timerInterval);
+  timerInterval = null;
   buildChips('c-chips', consequences, 'C');
   document.getElementById('duration-label').textContent = fmt(seconds);
   document.getElementById('card-title').textContent = 'Consequence?';
@@ -276,9 +333,9 @@ document.getElementById('log-btn').addEventListener('click', () => {
     pulseIncompleteSection('block-consequence');
     return;
   }
-  const bList = [...selectedB].join(', ') || '—';
-  const line  = 'A: ' + (selectedA||'—') + '  B: ' + bList + '  C: ' + (selectedC||'—') + ' · ' + fmt(seconds);
-  episodeLogs.push(line);
+  const bLines = selectedB.size > 0 ? [...selectedB.entries()].map(([k,v]) => k + ' ×' + v).join('\n') : '—';
+  const entry = { ac: 'A: ' + (selectedA||'—') + ' → C: ' + (selectedC||'—') + ' · ' + fmt(seconds), b: bLines };
+  episodeLogs.push(entry);
   document.getElementById('card-title').textContent = 'ABC Capture';
   showState('state-logged');
   updateFab();
