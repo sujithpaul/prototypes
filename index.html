@@ -42,6 +42,240 @@
     outline: 2px solid rgba(15, 110, 86, 0.5);
     outline-offset: 2px;
   }
+  @keyframes abc-section-ripple {
+    0% { box-shadow: 0 0 0 0 rgba(15, 110, 86, 0.4); }
+    100% { box-shadow: 0 0 0 16px rgba(15, 110, 86, 0); }
+  }
+  .abc-section-hint.abc-section-hint--end {
+    animation: abc-section-hint-ring 0.75s ease-out 2, abc-section-ripple 0.95s ease-out 2;
+    outline-width: 2px;
+    outline-color: rgba(15, 110, 86, 0.65);
+  }
+  @keyframes abc-header-bg-pulse {
+    0%, 100% { background-color: var(--color-background-secondary); }
+    50% { background-color: #d4ebe2; }
+  }
+  @keyframes abc-section-ripple-inset {
+    0% { box-shadow: inset 0 0 0 0 rgba(15, 110, 86, 0.45), 0 1px 0 rgba(0,0,0,0.06); }
+    100% { box-shadow: inset 0 0 0 5px rgba(15, 110, 86, 0), 0 1px 0 rgba(0,0,0,0.06); }
+  }
+  /*
+    End validation pulses A/C on the header button (not the section): outer box-shadow is
+    clipped by .ac-accordion-scroll. Use inset ripple + bg pulse; avoid generic hint-ring on headers.
+  */
+  .ac-accordion-header.abc-section-hint {
+    z-index: 4;
+    outline: 2px solid rgba(15, 110, 86, 0.5);
+    outline-offset: 2px;
+    animation: abc-header-bg-pulse 0.65s ease-in-out 2, abc-section-ripple-inset 0.95s ease-out 2;
+  }
+  .ac-accordion-header.abc-section-hint.abc-section-hint--end {
+    outline-color: rgba(15, 110, 86, 0.72);
+  }
+  #abc-active-columns {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .abc-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 0.5px solid var(--color-border-tertiary);
+  }
+  /* Col 1: fixed-ish width (no grow). Col 2: no flex-grow — was filling all spare width in the card. */
+  #abc-active-columns > .abc-column:first-child {
+    flex: 0 1 258px;
+    min-width: 242px;
+  }
+  /* ~30% narrower than previous ~410px grown width → ~288px; cap so B cannot stretch the window */
+  #abc-active-columns > .abc-column:last-child {
+    flex: 0 1 288px;
+    min-width: 248px;
+    max-width: 288px;
+  }
+  .abc-column:last-child {
+    border-right: none;
+  }
+  .ac-accordion-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+  }
+  .ac-accordion-item {
+    flex-shrink: 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .ac-accordion-item:last-child {
+    border-bottom: none;
+  }
+  .ac-accordion-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 10px 8px;
+    border: none;
+    background: var(--color-background-secondary);
+    font: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+  .ac-accordion-header:hover {
+    background: var(--color-background-tertiary);
+  }
+  .ac-chevron {
+    display: inline-block;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--color-text-tertiary);
+    transform: rotate(0deg);
+    transition: transform 0.15s ease;
+  }
+  .ac-accordion-item.ac-accordion-item--open .ac-chevron {
+    transform: rotate(90deg);
+  }
+  .ac-accordion-panel {
+    padding: 8px 8px 12px;
+  }
+  .ac-accordion-item:not(.ac-accordion-item--open) .ac-accordion-panel {
+    display: none;
+  }
+  .abc-column-label {
+    flex-shrink: 0;
+    padding: 10px 10px 8px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    background: var(--color-background-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .abc-column-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 8px 8px 12px;
+  }
+  #state-active #a-chips,
+  #state-active #b-selected-rows,
+  #state-active #b-pool,
+  #state-active #c-chips {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #state-active #b-pool {
+    margin-top: 4px;
+  }
+  #state-active #a-chips button,
+  #state-active #c-chips button,
+  #state-active #b-pool button {
+    width: 100%;
+    text-align: left;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    white-space: nowrap;
+  }
+  #state-active .b-pill-label {
+    white-space: nowrap;
+  }
+  #state-active #b-selected-rows {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .log-entry-block {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .log-entry-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .log-b-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+  .log-b-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .log-b-item {
+    white-space: nowrap;
+  }
+  #fab-btn {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-family: inherit;
+    padding: 0;
+  }
+  #fab-btn .fab-rec-badge {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 12px;
+    height: 12px;
+    background: #FF8A65;
+    border-radius: 50%;
+    border: 2px solid #0F6E56;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  #fab-btn.fab-open .fab-rec-badge {
+    border-color: #085041;
+  }
+  #fab-btn.fab-recording-paused-ui {
+    box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.55);
+  }
 </style>
 </head>
 <body>
@@ -95,25 +329,39 @@
   </div>
 
   <!-- FAB -->
-  <button id="fab-btn" style="position: absolute; bottom: 24px; right: 24px; width: 52px; height: 52px; border-radius: 50%; background: #0F6E56; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 30; color: white; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; font-family: inherit;">ABC</button>
+  <button type="button" id="fab-btn" style="background: #0F6E56;">
+    <span id="fab-label">ABC</span>
+    <span class="fab-rec-badge" aria-hidden="true"></span>
+  </button>
 
   <!-- ABC Card -->
-  <div id="abc-card" style="position: absolute; left: 388px; top: 280px; width: 268px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); display: none; z-index: 20; overflow: hidden;">
+  <div id="abc-card" style="position: absolute; left: 62px; top: 240px; width: 556px; max-height: min(480px, calc(100vh - 96px)); background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); display: none; flex-direction: column; z-index: 20; overflow: hidden;">
 
     <!-- Drag handle -->
-    <div id="abc-handle" style="background: #0F6E56; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: grab; user-select: none;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; width: 12px;">
+    <div id="abc-handle" style="flex-shrink: 0; width: 100%; box-sizing: border-box; background: #0F6E56; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: grab; user-select: none; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;">
+      <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; width: 12px; flex-shrink: 0;">
           <div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div>
           <div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div><div style="width:3px;height:3px;background:rgba(255,255,255,0.45);border-radius:50%;"></div>
         </div>
-        <span id="card-title" style="font-size: 12px; font-weight: 500; color: white; letter-spacing: 0.02em;">ABC Capture</span>
+        <span id="card-title" style="font-size: 12px; font-weight: 500; color: white; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;">ABC Capture</span>
+        <div id="header-recording" style="display: none; flex: 1; min-width: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+            <div style="width: 7px; height: 7px; border-radius: 50%; background: #FF8A65; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,0.35);"></div>
+            <span id="timer-display" style="font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.98); letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; flex-shrink: 0;">0:00</span>
+          </div>
+          <div id="header-recording-actions" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+            <button id="cancel-btn" type="button" style="padding: 0; background: none; border: none; color: rgba(255,255,255,0.88); font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit;">Cancel</button>
+            <button id="end-btn" type="button" style="padding: 4px 9px; background: #FAECE7; border: 0.5px solid #F0997B; border-radius: var(--border-radius-md); color: #712B13; font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit;">End</button>
+          </div>
+        </div>
       </div>
-      <button id="abc-close" style="background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 18px; line-height: 1; padding: 0; font-family: inherit;">×</button>
+      <button id="abc-close" type="button" style="background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 18px; line-height: 1; padding: 0; font-family: inherit; flex-shrink: 0;">×</button>
     </div>
 
+    <div id="abc-card-body" style="flex: 1; min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column;">
     <!-- State: Idle -->
-    <div id="state-idle" style="padding: 14px 14px 16px;">
+    <div id="state-idle" style="display: flex; flex: 1; min-height: 0; flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 14px 16px;">
       <button id="start-btn" style="width: 100%; padding: 10px 12px; background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: var(--border-radius-md); color: #085041; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; margin-bottom: 14px;">Start behavior</button>
       <div id="logs-section" style="display: none;">
         <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px;">Logs</div>
@@ -123,46 +371,96 @@
     </div>
 
     <!-- State: Active -->
-    <div id="state-active" style="display: none; padding: 14px 14px 16px;">
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 0.5px solid var(--color-border-tertiary);">
-        <div style="width: 8px; height: 8px; border-radius: 50%; background: #D85A30; flex-shrink: 0;"></div>
-        <span id="timer-display" style="font-size: 24px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.02em; line-height: 1;">0:00</span>
-        <button id="end-btn" style="margin-left: auto; padding: 5px 10px; background: #FAECE7; border: 0.5px solid #F0997B; border-radius: var(--border-radius-md); color: #712B13; font-size: 11px; font-weight: 500; cursor: pointer; font-family: inherit;">End</button>
+    <div id="state-active" style="display: none; flex: 1; min-height: 0; min-width: 0; flex-direction: column; overflow: hidden;">
+      <div id="abc-active-columns">
+        <div class="abc-column">
+          <div class="ac-accordion-scroll">
+            <div id="block-antecedent" class="ac-accordion-item ac-accordion-item--open">
+              <button type="button" class="ac-accordion-header" id="ac-header-a" aria-expanded="true">
+                <span class="ac-chevron" aria-hidden="true">›</span>
+                <span>A · Antecedent</span>
+              </button>
+              <div class="ac-accordion-panel" id="ac-panel-a">
+                <div id="a-chips"></div>
+              </div>
+            </div>
+            <div id="block-consequence" class="ac-accordion-item ac-accordion-item--open">
+              <button type="button" class="ac-accordion-header" id="ac-header-c" aria-expanded="true">
+                <span class="ac-chevron" aria-hidden="true">›</span>
+                <span>C · Consequence</span>
+              </button>
+              <div class="ac-accordion-panel" id="ac-panel-c">
+                <div id="c-chips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="block-behavior" class="abc-column">
+          <div class="abc-column-label">B · Behavior</div>
+          <div class="abc-column-scroll">
+            <div id="b-selected-rows" style="display: none; gap: 8px; width: 100%;"></div>
+            <div id="b-pool"></div>
+          </div>
+        </div>
       </div>
-      <div id="block-antecedent" style="margin-bottom: 12px;">
-        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">A · Antecedent</div>
-        <div id="a-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-      </div>
-      <div id="block-behavior">
-        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">B · Behavior</div>
-        <div id="b-selected-rows" style="display: none; flex-direction: column; gap: 8px; width: 100%;"></div>
-        <div id="b-pool" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-      </div>
-    </div>
-
-    <!-- State: Consequence -->
-    <div id="state-consequence" style="display: none; padding: 14px 14px 16px;">
-      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 12px;">Episode ended · <span id="duration-label" style="font-weight: 500; color: var(--color-text-primary);"></span></div>
-      <div id="block-consequence" style="margin-bottom: 14px;">
-        <div style="font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px;">C · Consequence</div>
-        <div id="c-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-      </div>
-      <button id="log-btn" style="width: 100%; padding: 10px 12px; background: #E1F5EE; border: 0.5px solid #5DCAA5; border-radius: var(--border-radius-md); color: #085041; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;">Log episode</button>
     </div>
 
     <!-- State: Logged flash -->
-    <div id="state-logged" style="display: none; padding: 20px 14px; text-align: center;">
+    <div id="state-logged" style="display: none; flex: 1; min-height: 0; flex-direction: column; align-items: center; justify-content: center; padding: 20px 14px; text-align: center;">
       <div style="font-size: 20px; margin-bottom: 6px; color: #1D9E75;">✓</div>
       <div style="font-size: 13px; font-weight: 500; color: #085041;">Logged</div>
+    </div>
     </div>
 
   </div>
 </div>
 
 <script>
-const antecedents = ['Demand', 'Transition', 'Denied access', 'Waiting', 'Sensory'];
-const behaviors   = ['Hitting', 'Kicking', 'Screaming', 'SIB', 'Elopement'];
-const consequences= ['Attention given', 'Task removed', 'Ignored', 'Redirected'];
+const antecedents = [
+  'Demand placed',
+  'Waiting',
+  'New activity',
+  'Difficult activity',
+  'Preferred activity interrupted',
+  'Denied access',
+  'Loud noisy environment',
+  'Given a correction',
+  'Transition',
+  'Attention given to others',
+  'Left alone',
+  'other',
+];
+const behaviors = [
+  'Refusing to follow direction',
+  'Making verbal threat',
+  'crying/whining',
+  'screaming/yelling',
+  'Scratching',
+  'Biting',
+  'Spitting',
+  'Kicking',
+  'Flopping',
+  'Running away',
+  'Property destruction',
+  'Hitting self',
+  'Hitting others',
+  'other',
+];
+const consequences = [
+  'Verbal redirection',
+  'Physical assist/prompt',
+  'Ignored problem behavior',
+  'Kept demand',
+  'Used proximity control',
+  'Verbal reprimand',
+  'Removed from activity/location',
+  'interrupted/blocked and redirected',
+  'Left alone',
+  'Loss of privilege',
+  'calming/soothing',
+  'verbal/physical',
+  'Peer remarks/laughter',
+];
 
 let isOpen = false, dragging = false;
 let startMouseX, startMouseY, startCardLeft, startCardTop;
@@ -171,6 +469,7 @@ let selectedA = null, selectedB = new Map(), selectedC = null;
 const episodeLogs = [];
 
 const fab      = document.getElementById('fab-btn');
+const fabLabel = document.getElementById('fab-label');
 const card     = document.getElementById('abc-card');
 const handle   = document.getElementById('abc-handle');
 const closeBtn = document.getElementById('abc-close');
@@ -179,6 +478,32 @@ function chipStyle(sel) {
   return sel
     ? 'padding:7px 12px;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:999px;font-size:12px;line-height:1.25;color:#085041;cursor:pointer;font-family:inherit;'
     : 'padding:7px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:999px;font-size:12px;line-height:1.25;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;';
+}
+
+function syncAcAccordionAria() {
+  const aOpen = document.getElementById('block-antecedent').classList.contains('ac-accordion-item--open');
+  const cOpen = document.getElementById('block-consequence').classList.contains('ac-accordion-item--open');
+  document.getElementById('ac-header-a').setAttribute('aria-expanded', aOpen ? 'true' : 'false');
+  document.getElementById('ac-header-c').setAttribute('aria-expanded', cOpen ? 'true' : 'false');
+}
+
+function toggleAcAccordion(panel) {
+  const el = panel === 'a' ? document.getElementById('block-antecedent') : document.getElementById('block-consequence');
+  el.classList.toggle('ac-accordion-item--open');
+  syncAcAccordionAria();
+}
+
+function expandConsequenceIfAntecedentSelected() {
+  if (selectedA) {
+    document.getElementById('block-consequence').classList.add('ac-accordion-item--open');
+    syncAcAccordionAria();
+  }
+}
+
+function resetAcAccordionForNewEpisode() {
+  document.getElementById('block-antecedent').classList.add('ac-accordion-item--open');
+  document.getElementById('block-consequence').classList.add('ac-accordion-item--open');
+  syncAcAccordionAria();
 }
 
 function buildChips(containerId, items, mode) {
@@ -193,9 +518,16 @@ function buildChips(containerId, items, mode) {
       if (mode === 'A') {
         selectedA = selectedA === item ? null : item;
         document.querySelectorAll('#a-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedA));
+        expandConsequenceIfAntecedentSelected();
+        if (selectedA && !selectedC) {
+          requestAnimationFrame(() => scrollAcAccordionToBlock('block-consequence'));
+        }
       } else if (mode === 'C') {
         selectedC = selectedC === item ? null : item;
         document.querySelectorAll('#c-chips button').forEach(b => b.style.cssText = chipStyle(b.dataset.value === selectedC));
+        if (selectedC && !selectedA) {
+          requestAnimationFrame(() => scrollAcAccordionToBlock('block-antecedent'));
+        }
       }
     });
     el.appendChild(btn);
@@ -220,7 +552,8 @@ function renderBChips() {
     wrap.style.cssText = pillBase;
     const desel = document.createElement('button');
     desel.textContent = item;
-    desel.style.cssText = 'flex:1;min-width:0;padding:0 10px 0 14px;background:transparent;border:none;font-size:12px;line-height:1.25;color:#085041;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:flex-start;text-align:left;';
+    desel.className = 'b-pill-label';
+    desel.style.cssText = 'flex:1;min-width:0;padding:0 10px 0 14px;background:transparent;border:none;font-size:12px;line-height:1.25;color:#085041;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:flex-start;text-align:left;white-space:nowrap;';
     desel.addEventListener('click', () => { selectedB.delete(item); renderBChips(); });
     const minus = document.createElement('button');
     minus.textContent = '−';
@@ -252,27 +585,108 @@ function renderBChips() {
   });
 }
 
-function pulseIncompleteSection(blockId) {
+function scrollAcAccordionToBlock(blockId) {
+  const block = document.getElementById(blockId);
+  const scroller = document.querySelector('.ac-accordion-scroll');
+  if (!block || !scroller) {
+    block?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const sr = scroller.getBoundingClientRect();
+  const br = block.getBoundingClientRect();
+  const nextTop = scroller.scrollTop + (br.top - sr.top);
+  scroller.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+}
+
+function scrollPanelSectionIntoView(blockId) {
   const el = document.getElementById(blockId);
   if (!el) return;
+  if (blockId === 'block-antecedent' || blockId === 'block-consequence') {
+    scrollAcAccordionToBlock(blockId);
+    return;
+  }
   el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  el.classList.remove('abc-section-hint');
-  void el.offsetWidth;
-  el.classList.add('abc-section-hint');
-  const done = () => el.classList.remove('abc-section-hint');
-  el.addEventListener('animationend', done, { once: true });
-  setTimeout(done, 1600);
+}
+
+function pulseIncompleteSection(blockId, opts = {}) {
+  const el = document.getElementById(blockId);
+  if (!el) return;
+  scrollPanelSectionIntoView(blockId);
+  let pulseEl = el;
+  if (opts.endValidation && (blockId === 'block-antecedent' || blockId === 'block-consequence')) {
+    const hid = blockId === 'block-antecedent' ? 'ac-header-a' : 'ac-header-c';
+    pulseEl = document.getElementById(hid) || el;
+  }
+  pulseEl.classList.remove('abc-section-hint', 'abc-section-hint--end');
+  void pulseEl.offsetWidth;
+  pulseEl.classList.add('abc-section-hint');
+  if (opts.endValidation) pulseEl.classList.add('abc-section-hint--end');
+  const done = () => pulseEl.classList.remove('abc-section-hint', 'abc-section-hint--end');
+  setTimeout(done, opts.endValidation ? 2400 : 1700);
+  if (opts.focusHeader && (blockId === 'block-antecedent' || blockId === 'block-consequence')) {
+    const hid = blockId === 'block-antecedent' ? 'ac-header-a' : 'ac-header-c';
+    setTimeout(() => document.getElementById(hid)?.focus({ preventScroll: true }), 450);
+  }
+}
+
+function applyAbcCardWidth() {
+  /* Same width for idle (initial), active, and logged — matches recording columns + logs layout */
+  card.style.width = '556px';
+  card.style.left = '62px';
 }
 
 function showState(id) {
-  ['state-idle','state-active','state-consequence','state-logged'].forEach(s => {
-    document.getElementById(s).style.display = s === id ? 'block' : 'none';
-  });
+  const idle = document.getElementById('state-idle');
+  const active = document.getElementById('state-active');
+  const logged = document.getElementById('state-logged');
+  idle.style.display = id === 'state-idle' ? 'flex' : 'none';
+  active.style.display = id === 'state-active' ? 'flex' : 'none';
+  logged.style.display = id === 'state-logged' ? 'flex' : 'none';
+
+  applyAbcCardWidth();
+
+  const title = document.getElementById('card-title');
+  const rec = document.getElementById('header-recording');
+  if (id === 'state-active') {
+    title.style.display = 'none';
+    rec.style.display = 'flex';
+  } else {
+    title.style.display = '';
+    rec.style.display = 'none';
+    title.textContent = 'ABC Capture';
+  }
+}
+
+function syncFab() {
+  const badge = fab.querySelector('.fab-rec-badge');
+  if (isOpen) {
+    fab.classList.add('fab-open');
+    fab.classList.remove('fab-recording-paused-ui');
+    fabLabel.textContent = '×';
+    fab.style.fontSize = '20px';
+    fab.style.background = '#085041';
+    if (badge) badge.style.display = 'none';
+    fab.removeAttribute('aria-label');
+    return;
+  }
+  fab.classList.remove('fab-open');
+  fab.style.fontSize = episodeLogs.length > 0 ? '14px' : '11px';
+  fabLabel.textContent = episodeLogs.length > 0 ? String(episodeLogs.length) : 'ABC';
+  if (timerInterval !== null) {
+    fab.classList.add('fab-recording-paused-ui');
+    fab.style.background = '#0F6E56';
+    if (badge) badge.style.display = 'block';
+    fab.setAttribute('aria-label', 'ABC capture — recording in progress');
+  } else {
+    fab.classList.remove('fab-recording-paused-ui');
+    fab.style.background = '#0F6E56';
+    if (badge) badge.style.display = 'none';
+    fab.removeAttribute('aria-label');
+  }
 }
 
 function updateFab() {
-  fab.textContent = episodeLogs.length > 0 ? episodeLogs.length.toString() : 'ABC';
-  fab.style.fontSize = episodeLogs.length > 0 ? '14px' : '11px';
+  syncFab();
 }
 
 function renderLogs() {
@@ -285,17 +699,32 @@ function renderLogs() {
   list.innerHTML = '';
   episodeLogs.forEach((entry) => {
     const block = document.createElement('div');
-    block.style.cssText = 'padding-bottom: 8px; margin-bottom: 8px; border-bottom: 0.5px solid var(--color-border-tertiary);';
+    block.className = 'log-entry-block';
     const ac = document.createElement('div');
-    ac.style.cssText = 'font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px;';
+    ac.style.cssText = 'font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px;';
     ac.textContent = entry.ac;
-    const bLabel = document.createElement('div');
-    bLabel.style.cssText = 'font-size: 10px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;';
+    const bRow = document.createElement('div');
+    bRow.className = 'log-b-wrap';
+    const bLabel = document.createElement('span');
+    bLabel.className = 'log-b-label';
     bLabel.textContent = 'B';
-    const bLines = document.createElement('div');
-    bLines.style.cssText = 'font-size: 11px; color: var(--color-text-secondary); line-height: 1.7; white-space: pre-line;';
-    bLines.textContent = entry.b;
-    block.appendChild(ac); block.appendChild(bLabel); block.appendChild(bLines);
+    bRow.appendChild(bLabel);
+    const bLines = entry.b.split('\n').map(s => s.trim()).filter(Boolean);
+    if (bLines.length === 0) {
+      const span = document.createElement('span');
+      span.className = 'log-b-item';
+      span.textContent = '—';
+      bRow.appendChild(span);
+    } else {
+      bLines.forEach(line => {
+        const span = document.createElement('span');
+        span.className = 'log-b-item';
+        span.textContent = line;
+        bRow.appendChild(span);
+      });
+    }
+    block.appendChild(ac);
+    block.appendChild(bRow);
     list.appendChild(block);
   });
 }
@@ -303,65 +732,70 @@ function renderLogs() {
 document.getElementById('start-btn').addEventListener('click', () => {
   if (timerInterval) clearInterval(timerInterval);
   selectedA = null; selectedB = new Map(); selectedC = null; seconds = 0;
+  resetAcAccordionForNewEpisode();
   buildChips('a-chips', antecedents, 'A');
+  buildChips('c-chips', consequences, 'C');
   renderBChips();
   document.getElementById('timer-display').textContent = '0:00';
-  document.getElementById('card-title').textContent = 'Recording...';
   showState('state-active');
   timerInterval = setInterval(() => { seconds++; document.getElementById('timer-display').textContent = fmt(seconds); }, 1000);
 });
 
-document.getElementById('end-btn').addEventListener('click', () => {
+document.getElementById('ac-header-a').addEventListener('click', () => toggleAcAccordion('a'));
+document.getElementById('ac-header-c').addEventListener('click', () => toggleAcAccordion('c'));
+
+document.getElementById('end-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  e.preventDefault();
   if (!selectedA) {
-    pulseIncompleteSection('block-antecedent');
+    pulseIncompleteSection('block-antecedent', { endValidation: true, focusHeader: true });
     return;
   }
   if (selectedB.size === 0) {
     pulseIncompleteSection('block-behavior');
     return;
   }
-  clearInterval(timerInterval);
-  timerInterval = null;
-  buildChips('c-chips', consequences, 'C');
-  document.getElementById('duration-label').textContent = fmt(seconds);
-  document.getElementById('card-title').textContent = 'Consequence?';
-  showState('state-consequence');
-});
-
-document.getElementById('log-btn').addEventListener('click', () => {
   if (!selectedC) {
-    pulseIncompleteSection('block-consequence');
+    pulseIncompleteSection('block-consequence', { endValidation: true, focusHeader: true });
     return;
   }
+  clearInterval(timerInterval);
+  timerInterval = null;
   const bLines = selectedB.size > 0 ? [...selectedB.entries()].map(([k,v]) => k + ' ×' + v).join('\n') : '—';
   const entry = { ac: 'A: ' + (selectedA||'—') + ' → C: ' + (selectedC||'—') + ' · ' + fmt(seconds), b: bLines };
   episodeLogs.push(entry);
-  document.getElementById('card-title').textContent = 'ABC Capture';
   showState('state-logged');
   updateFab();
-  setTimeout(() => { showState('state-idle'); renderLogs(); }, 1800);
+  setTimeout(() => { showState('state-idle'); renderLogs(); syncFab(); }, 1800);
+});
+
+document.getElementById('cancel-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  showState('state-idle');
+  syncFab();
 });
 
 fab.addEventListener('click', () => {
   isOpen = !isOpen;
-  card.style.display = isOpen ? 'block' : 'none';
-  if (isOpen) { renderLogs(); fab.textContent = '×'; fab.style.fontSize = '20px'; fab.style.background = '#085041'; }
-  else { updateFab(); fab.style.background = '#0F6E56'; }
+  card.style.display = isOpen ? 'flex' : 'none';
+  if (isOpen) renderLogs();
+  syncFab();
 });
 
 closeBtn.addEventListener('click', e => {
   e.stopPropagation();
   isOpen = false;
   card.style.display = 'none';
-  updateFab();
-  fab.style.background = '#0F6E56';
+  syncFab();
 });
 
 handle.addEventListener('mousedown', e => {
-  if (e.target === closeBtn) return;
+  if (e.target === closeBtn || e.target.closest('#header-recording-actions')) return;
   dragging = true;
   startMouseX = e.clientX; startMouseY = e.clientY;
-  startCardLeft = parseInt(card.style.left)||388;
+  startCardLeft = parseInt(card.style.left) || 62;
   startCardTop  = parseInt(card.style.top)||280;
   handle.style.cursor = 'grabbing';
   e.preventDefault();
@@ -374,6 +808,8 @@ document.addEventListener('mousemove', e => {
 });
 
 document.addEventListener('mouseup', () => { dragging = false; handle.style.cursor = 'grab'; });
+
+syncFab();
 </script>
 </body>
 </html>
